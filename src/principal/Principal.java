@@ -2,6 +2,8 @@ package principal;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collections;
+
 import modelo.Alumno;
 import modelo.Ciclo;
 import util.Util;
@@ -386,6 +388,7 @@ public class Principal {
 	}
 
 	private static void listadoDeAlumnos(ArrayList<Alumno> alumnos) {
+		Collections.sort(alumnos);
 		for (int i = 0; i < alumnos.size(); i++) {
 			System.out.println(alumnos.get(i).toString());
 		}
@@ -428,7 +431,8 @@ public class Principal {
 				}
 
 				String nombre = Util.introduceCadena("Introduce nombre: ");
-				String apellido = Util.introduceCadena("Introduce el apellido: ");
+				String apellido1 = Util.introduceCadena("Introduce el apellido: ");
+				String apellido2 = Util.introduceCadena("Introduce el segundo apellido: ");
 
 				System.out.print("Fecha nacimiento (AAAA-MM-DD): ");
 				LocalDate fechaNacimiento = LocalDate.parse(Util.introducirCadena());
@@ -440,9 +444,8 @@ public class Principal {
 					repetidor = false;
 				}
 
-				Alumno nuevo = new Alumno(nif, nombre, apellido, fechaNacimiento, ciclo, repetidor);
+				Alumno nuevo = new Alumno( nif,  nombre,  apellido1,  apellido2,  fechaNacimiento,  ciclo,  repetidor);
 				alumnos.add(nuevo);
-
 				System.out.println("Alumno matriculado correctamente en " + ciclo);
 			}
 

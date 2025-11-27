@@ -3,23 +3,37 @@ package modelo;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
-public class Alumno {
+public class Alumno implements  Comparable<Alumno> {
 
 	private String nif;
 	private String nombre;
 	private String apellido;
+	private String apellido2;
 	private LocalDate fecha;
 	private Ciclo ciclo; // DAM o DAW
 	private boolean repetidor;
 	private ArrayList<Modulo> modulos = new ArrayList<>();
-
-	public Alumno(String nif, String nombre, String apellido, LocalDate fecha, Ciclo ciclo, boolean repetidor) {
+	
+	public Alumno(String nif, String nombre, String apellido1, String apellido2, LocalDate fecha, Ciclo ciclo, boolean repetidor) {
 		this.nif = nif;
 		this.nombre = nombre;
-		this.apellido = apellido;
+		this.apellido = apellido1;
+		this.apellido2 = apellido2;
 		this.fecha = fecha;
 		this.ciclo = ciclo;	
 		this.repetidor = repetidor;
+	}
+
+	public String getApellido2() {
+		return apellido2;
+	}
+
+	public void setApellido2(String apellido2) {
+		this.apellido2 = apellido2;
+	}
+
+	public void setModulos(ArrayList<Modulo> modulos) {
+		this.modulos = modulos;
 	}
 
 	// GETTERS Y SETTERS
@@ -91,7 +105,35 @@ public class Alumno {
 
 	@Override
 	public String toString() {
-		return "Alumno{" + "nif='" + nif + '\'' + ", nombre='" + nombre + '\'' + ", apellido='" + apellido + '\''
-				+ ", fecha=" + fecha + ", ciclo=" + ciclo + ", repetidor=" + repetidor + ", modulos=" + modulos + '}';
+		return "Alumno [nif=" + nif + ", nombre=" + nombre + ", apellido=" + apellido + ", apellido2=" + apellido2
+				+ ", fecha=" + fecha + ", ciclo=" + ciclo + ", repetidor=" + repetidor + ", modulos=" + modulos + "]";
 	}
+
+	@Override
+	public int compareTo(Alumno otro) {
+		int resultado = this.apellido.compareToIgnoreCase(otro.apellido);
+
+	    if (resultado == 0) {
+	        resultado = this.apellido2.compareToIgnoreCase(otro.apellido2);
+	    }
+
+	    if (resultado == 0) {
+	        resultado = this.nombre.compareToIgnoreCase(otro.nombre);
+	    }
+
+	    return resultado;
+	}
+	
+	/*public int compareTo(Alumno otro) {
+	    int resultado = this.ciclo.compareTo(otro.ciclo);
+
+	    if (resultado == 0) {
+	        resultado = this.apellido.compareToIgnoreCase(otro.apellido);
+	    }
+
+	    return resultado;
+	}*/
+
+	
+	
 }
