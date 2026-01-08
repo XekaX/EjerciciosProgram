@@ -82,27 +82,11 @@ public class LigaSports {
         }
     }
     public boolean compararRegistros() {
-    	Iterator<String> itCompetidores = competidores.iterator();
-
-        while (itCompetidores.hasNext()) {
-            String jugador = itCompetidores.next();
-            boolean encontrado = false;
-
-            // Creamos un nuevo iterator del HashMap para cada competidor
-            Iterator<String> itMapa = partidasGanadas.keySet().iterator();
-            while (itMapa.hasNext()) {
-                String key = itMapa.next();
-                if (key.equals(jugador)) {
-                    encontrado = true;
-                    break;
-                }
-            }
-
-            if (!encontrado) {
+        for (String competidor : competidores) {
+            if (!partidasGanadas.containsKey(competidor)) {
                 return false; // Si algún jugador no tiene registro
             }
         }
-
         return true; // Todos los jugadores están en el HashMap
     }
 
